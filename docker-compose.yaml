@@ -1,0 +1,47 @@
+version: '3.1'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+      - redis
+    env_file: '.env'
+    volumes:
+      - ./src:/app/src
+    ports:
+      - 3000:3000
+
+  postgres:
+    image: postgres
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: portfolio
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    ports:
+      - 6379:6379
+  
+  adminer:
+    image: dpage/pgadmin4
+    depends_on:
+      - postgres
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: pass
+    ports:
+      - '8000:80'
+    volumes:
+      - adminer_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+  adminer_data:

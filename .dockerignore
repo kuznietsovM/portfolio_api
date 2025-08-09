@@ -1,0 +1,5 @@
+# Compiled js
+dist/
+
+# Dependency directories
+node_modules/
